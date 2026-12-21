@@ -34,6 +34,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.minecraft.world.level.levelgen.placement.PlacementContext;
+import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -66,11 +70,13 @@ import vectorwing.farmersdelight.common.registry.ModEffects;
 import vectorwing.farmersdelight.common.entity.RottenTomatoEntity;
 import vectorwing.farmersdelight.common.block.TomatoBlock;
 import vectorwing.farmersdelight.common.block.RiceRollMedleyBlock;
+import vectorwing.farmersdelight.common.world.WildCropGeneration;
 
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 /**
@@ -94,6 +100,7 @@ public final class FDPortAuditTests
 	static {
 		test("wild_crops_survive_on_overworld_substrates", BIG_STRUCTURE, FDPortAuditTests::wildCropsSurviveOnOverworldSubstrates);
 		test("wild_crop_features_generate_on_grass_and_sand", BIG_STRUCTURE, FDPortAuditTests::wildCropFeaturesGenerate);
+		test("wild_rice_generates_on_dirt_and_sand", STRUCTURE, FDPortAuditTests::wildRiceGeneratesOnDirtAndSand);
 		test("rice_plants_on_overworld_substrates", BIG_STRUCTURE, FDPortAuditTests::ricePlantsOnOverworldSubstrates);
 		test("pie_slice_feeds_once", STRUCTURE, FDPortAuditTests::pieSliceFeedsOnce);
 		test("pistons_pop_feasts_and_pies", BIG_STRUCTURE, FDPortAuditTests::pistonsPopFeastsAndPies);
@@ -218,6 +225,40 @@ public final class FDPortAuditTests
 				problems.add(c.feature() + " placed nothing on " + name(c.ground()));
 			}
 		}
+		finish(helper, problems);
+	}
+
+	/**
+	 * Worldgen puts wild rice in shallow water over 1.21's #dirt blocks and sand, as the original does. The port asked for
+	 * dirt only, so rivers and beaches with a sandy bed got none. Runs the ground check of the real placed feature.
+	 */
+	private static void wildRiceGeneratesOnDirtAndSand(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		List<String> problems = new ArrayList<>();
+		PlacedFeature patch = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).getOrThrow(WildCropGeneration.PATCH_WILD_RICE).value();
+		List<PlacementModifier> checks = patch.placement().stream().filter(modifier -> modifier instanceof BlockPredicateFilter).toList();
+		if (checks.size() != 1) {
+			problems.add("expected one ground check in patch_wild_rice, found " + checks.size());
+			finish(helper, problems);
+			return;
+		}
+		PlacementContext context = new PlacementContext(level, level.getChunkSource().getGenerator(), Optional.empty());
+		Map<Block, Boolean> grounds = new HashMap<>();
+		OVERWORLD_SUBSTRATES.forEach(ground -> grounds.put(ground, true));
+		grounds.put(Blocks.SAND, true);
+		grounds.put(Blocks.RED_SAND, true);
+		grounds.put(Blocks.GRAVEL, false);
+		grounds.put(Blocks.STONE, false);
+		BlockPos water = new BlockPos(2, 2, 2);
+		helper.setBlock(water.above(), Blocks.AIR);
+		grounds.forEach((ground, expected) -> {
+			helper.setBlock(water.below(), ground);
+			helper.setBlock(water, Blocks.WATER);
+			boolean grows = checks.getFirst().getPositions(context, RandomSource.create(1L), helper.absolutePos(water)).findAny().isPresent();
+			if (grows != expected) {
+				problems.add("wild rice " + (grows ? "generates" : "doesn't generate") + " over " + name(ground));
+			}
+		});
 		finish(helper, problems);
 	}
 
