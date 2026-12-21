@@ -1,3 +1,8 @@
+## Farmer's Delight Neoforged 1.3.4-4
+
+- Wild rice grows over sand again, as in the original Farmer's Delight. Before, only patches over dirt came up, so it was
+  about half as common as it should be. Only newly generated chunks get the extra rice.
+
 ## Farmer's Delight Neoforged 1.3.4-3
 
 - Tomatoes climb other mods' trellises: a tomato vine climbs any block in the new block tag
