@@ -194,6 +194,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "Visar det som kan lagas",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Måltider",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Drycker",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Diverse",
   "container.farmersdelight.cooking_pot": "Matlagningsgryta",
   "container.farmersdelight.cooking_pot.served_on": "Serveras på: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Behöver värme underifrån",

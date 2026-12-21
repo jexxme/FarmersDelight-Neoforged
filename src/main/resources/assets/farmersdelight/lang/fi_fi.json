@@ -180,6 +180,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.cooking_pot": "Kattila",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Ateriat",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Juomat",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Sekalaiset",
   "container.farmersdelight.cooking_pot.served_on": "Astia: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Tarvitsee lämpöä alapuolelta",
   "container.farmersdelight.cooking_pot.heated": "Lämmitetty",

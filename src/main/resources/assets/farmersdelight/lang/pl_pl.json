@@ -214,6 +214,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "Pokazuje przepisy które można ugotować",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Dania",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Napoje",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Różne",
   "container.farmersdelight.cooking_pot": "Garnek",
   "container.farmersdelight.cooking_pot.served_on": "Sposób podania: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Należy podgrzać od dołu",

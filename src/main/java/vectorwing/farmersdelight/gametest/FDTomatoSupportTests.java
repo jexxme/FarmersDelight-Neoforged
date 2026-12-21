@@ -241,7 +241,7 @@ public final class FDTomatoSupportTests
 		BlockPos burnt = vineOnSupport(helper, new BlockPos(1, 2, 1), chain);
 		BlockPos onFire = vineOnSupport(helper, new BlockPos(3, 2, 3), chain);
 		ServerLevel level = helper.getLevel();
-		helper.assertValueEqual(helper.getBlockState(burnt).getFlammability(level, helper.absolutePos(burnt), Direction.UP), 0, "flammability on a chain");
+		helper.assertValueEqual(helper.getBlockState(burnt).getBurnOdds(level, helper.absolutePos(burnt), Direction.UP), 0, "flammability on a chain");
 
 		// FireBlock#checkBurnOut either removes the block or replaces it with fire
 		level.removeBlock(helper.absolutePos(burnt), false);
@@ -253,8 +253,8 @@ public final class FDTomatoSupportTests
 		BlockPos wooden = new BlockPos(1, 2, 3);
 		BlockPos woodenAbs = helper.absolutePos(wooden);
 		TomatoOnSupportBlock.place(level, woodenAbs, ModBlocks.TOMATO_CROP_ON_SUPPORT.get().defaultBlockState(), Blocks.OAK_PLANKS.defaultBlockState());
-		helper.assertValueEqual(helper.getBlockState(wooden).getFlammability(level, woodenAbs, Direction.UP),
-				Blocks.OAK_PLANKS.defaultBlockState().getFlammability(level, woodenAbs, Direction.UP), "flammability on planks");
+		helper.assertValueEqual(helper.getBlockState(wooden).getBurnOdds(level, woodenAbs, Direction.UP),
+				Blocks.OAK_PLANKS.defaultBlockState().getBurnOdds(level, woodenAbs, Direction.UP), "flammability on planks");
 		helper.succeed();
 	}
 

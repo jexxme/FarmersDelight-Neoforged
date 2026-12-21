@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 public class SoundDefinitions extends SoundDefinitionsProvider
 {
 	protected SoundDefinitions(PackOutput output) {
-		super(output, FarmersDelight.MODID);
+		super(output);
 	}
 
 	@Override
@@ -29,9 +29,9 @@ public class SoundDefinitions extends SoundDefinitionsProvider
 		this.generateNewSound(ModSounds.ITEM_SKILLET_ATTACK_WEAK, "block/skillet/attack_weak", 1, false);
 		this.generateNewSoundWithSubtitle(ModSounds.BLOCK_SKILLET_SIZZLE, "block/skillet/sizzle", 3);
 
-		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_CUTTING_BOARD_CARVE, SoundEvents.WOOD_PLACE);
-		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_CUTTING_BOARD_PLACE, SoundEvents.WOOD_PLACE);
-		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_CUTTING_BOARD_REMOVE, SoundEvents.WOOD_HIT);
+		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_CUTTING_BOARD_CARVE, SoundEvents.WOOD.placeSound().orElseThrow().value());
+		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_CUTTING_BOARD_PLACE, SoundEvents.WOOD.placeSound().orElseThrow().value());
+		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_CUTTING_BOARD_REMOVE, SoundEvents.WOOD.hitSound().orElseThrow().value());
 		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_STOVE_CRACKLE, SoundEvents.CAMPFIRE_CRACKLE);
 		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_ROPE_FENCE_GATE_CLOSE, SoundEvents.LEAD_TIED);
 		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_ROPE_FENCE_GATE_OPEN, SoundEvents.LEAD_BREAK);
@@ -39,7 +39,7 @@ public class SoundDefinitions extends SoundDefinitionsProvider
 		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_CABINET_OPEN, SoundEvents.BARREL_OPEN);
 		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_TOMATOES_PICK_TOMATOES, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES);
 		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_FOOD_TAKE_PORTION, SoundEvents.ARMOR_EQUIP_GENERIC.value());
-		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_FOOD_SLICE, SoundEvents.WOOL_BREAK);
+		this.generateExistingSoundWithSubtitle(ModSounds.BLOCK_FOOD_SLICE, SoundEvents.WOOL.breakSound().orElseThrow().value());
 		this.generateExistingSoundWithSubtitle(ModSounds.ENTITY_ROTTEN_TOMATO_THROW, SoundEvents.SNOWBALL_THROW);
 		this.generateExistingSoundWithSubtitle(ModSounds.ENTITY_ROTTEN_TOMATO_HIT, SoundEvents.SLIME_ATTACK);
 	}

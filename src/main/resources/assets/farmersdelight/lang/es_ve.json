@@ -157,6 +157,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.cooking_pot": "Olla",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Comidas",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Bebidas",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Varios",
   "container.farmersdelight.cooking_pot.served_on": "Servido en: %s",
   "container.farmersdelight.basket": "Cesta",
   "container.farmersdelight.cabinet": "Despensa",

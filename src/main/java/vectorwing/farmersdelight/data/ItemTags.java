@@ -5,11 +5,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagEntry;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import org.jetbrains.annotations.NotNull;
@@ -23,8 +21,8 @@ import java.util.concurrent.CompletableFuture;
 
 public class ItemTags extends ItemTagsProvider
 {
-	public ItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> provider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTagProvider) {
-		super(output, provider, FarmersDelight.MODID);
+	public ItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
+		super(output, provider);
 	}
 
 	@Override
@@ -292,8 +290,8 @@ public class ItemTags extends ItemTagsProvider
 
 		fdTag(net.minecraft.tags.BlockItemTags.FENCES.item()).add(ModItems.ROPE_FENCE.get());
 		fdTag(net.minecraft.tags.BlockItemTags.FENCE_GATES.item()).add(ModItems.ROPE_FENCE_GATE.get());
-		fdTag(Tags.Items.FENCES).add(ModItems.ROPE_FENCE.get());
-		fdTag(Tags.Items.FENCE_GATES).add(ModItems.ROPE_FENCE_GATE.get());
+		fdTag(Tags.BlockItems.FENCES.item()).add(ModItems.ROPE_FENCE.get());
+		fdTag(Tags.BlockItems.FENCE_GATES.item()).add(ModItems.ROPE_FENCE_GATE.get());
 
 		fdTag(Tags.Items.DRINKS_MILK).add(ModItems.MILK_BOTTLE.get());
 
@@ -331,10 +329,10 @@ public class ItemTags extends ItemTagsProvider
 			.add(ModItems.PUMPKIN_PIE_SLICE.get());
 
 		fdTag(Tags.Items.TOOLS).addTag(CommonTags.Items.TOOLS_KNIFE);
-		fdTag(Tags.Items.ROPES).add(ModItems.ROPE.get());
+		fdTag(Tags.BlockItems.ROPES.item()).add(ModItems.ROPE.get());
 		fdTag(Tags.Items.SEEDS).add(ModItems.CABBAGE_SEEDS.get(), ModItems.RICE.get(), ModItems.TOMATO_SEEDS.get());
 		fdTag(Tags.Items.CROPS).addTags(CommonTags.Items.CROPS_CABBAGE, CommonTags.Items.CROPS_ONION, CommonTags.Items.CROPS_RICE, CommonTags.Items.CROPS_TOMATO);
-		fdTag(Tags.Items.STORAGE_BLOCKS).addTags(
+		fdTag(Tags.BlockItems.STORAGE_BLOCKS.item()).addTags(
 			CommonTags.Items.STORAGE_BLOCKS_CARROT,
 			CommonTags.Items.STORAGE_BLOCKS_POTATO,
 			CommonTags.Items.STORAGE_BLOCKS_BEETROOT,

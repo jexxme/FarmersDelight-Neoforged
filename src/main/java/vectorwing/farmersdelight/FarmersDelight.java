@@ -33,6 +33,7 @@ public class FarmersDelight
 			// TODO may be unnecessary?
 			//modEventBus.addListener(ClientSetupEvents::init);
 			modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+			vectorwing.farmersdelight.client.registry.ModClientRegistries.register(modEventBus);
 		}
 
 		// 26.3 dropped ModConfig.Type.COMMON; keep the old file name so existing configs keep working.
@@ -74,8 +75,6 @@ public class FarmersDelight
 			vectorwing.farmersdelight.gametest.FDPortAuditTests.register(modEventBus);
 			vectorwing.farmersdelight.gametest.FDTomatoSupportTests.register(modEventBus);
 		}
-
-		RegistryAliases.addRegistryAliases();
 
 		NeoForge.EVENT_BUS.addListener(VillageStructures::addNewVillageBuilding);
 	}

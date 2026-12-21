@@ -1,10 +1,9 @@
 package vectorwing.farmersdelight.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffects;
@@ -12,9 +11,9 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.GuiLayer;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.HudLayer;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.network.payload.NaturalRegenerationGameRulePayload;
@@ -34,27 +33,27 @@ public class HUDOverlays
 	public static int foodIconsOffset;
 	private static final Identifier MOD_ICONS_TEXTURE = Identifier.fromNamespaceAndPath(FarmersDelight.MODID, "textures/gui/fd_icons.png");
 
-	public static void register(RegisterGuiLayersEvent event) {
+	public static void register(RegisterHudLayersEvent event) {
 		event.registerBelow(
-				VanillaGuiLayers.PLAYER_HEALTH,
+				VanillaHudLayers.PLAYER_HEALTH,
 				Identifier.fromNamespaceAndPath(FarmersDelight.MODID, "health_offset"),
-				(guiGraphics, deltaTracker) -> healthIconsOffset = Minecraft.getInstance().gui.hud.leftHeight
+				guiGraphics -> healthIconsOffset = Minecraft.getInstance().gui.hud.leftHeight
 		);
 		event.registerBelow(
-				VanillaGuiLayers.FOOD_LEVEL,
+				VanillaHudLayers.FOOD_LEVEL,
 				Identifier.fromNamespaceAndPath(FarmersDelight.MODID, "food_offset"),
-				(guiGraphics, deltaTracker) -> foodIconsOffset = Minecraft.getInstance().gui.hud.rightHeight
+				guiGraphics -> foodIconsOffset = Minecraft.getInstance().gui.hud.rightHeight
 		);
-		event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, ComfortOverlay.ID, new ComfortOverlay());
-		event.registerAbove(VanillaGuiLayers.FOOD_LEVEL, NourishmentOverlay.ID, new NourishmentOverlay());
+		event.registerAbove(VanillaHudLayers.PLAYER_HEALTH, ComfortOverlay.ID, new ComfortOverlay());
+		event.registerAbove(VanillaHudLayers.FOOD_LEVEL, NourishmentOverlay.ID, new NourishmentOverlay());
 	}
 
-	public static abstract class BaseOverlay implements GuiLayer
+	public static abstract class BaseOverlay implements HudLayer
 	{
 		public abstract void render(Minecraft mc, Player player, GuiGraphicsExtractor guiGraphics, int left, int right, int top, int guiTicks);
 
 		@Override
-		public final void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+		public final void render(GuiGraphicsExtractor guiGraphics) {
 			Minecraft minecraft = Minecraft.getInstance();
 			if (minecraft.player == null || !shouldRenderOverlay(minecraft, minecraft.player, guiGraphics, minecraft.gui.hud.getGuiTicks()))
 				return;
@@ -81,7 +80,7 @@ public class HUDOverlays
 
 			boolean isPlayerHealingWithSaturation =
 					NaturalRegenerationGameRulePayload.NATURAL_REGENERATION
-							&& player.isHurt()
+							&& player.canHealNaturally()
 							&& stats.getSaturationLevel() > 0.0;
 
 			if (player.getEffect(ModEffects.NOURISHMENT) != null) {
@@ -107,7 +106,7 @@ public class HUDOverlays
 			FoodData stats = player.getFoodData();
 
 			boolean isPlayerEligibleForComfort = stats.getSaturationLevel() == 0.0F
-					&& player.isHurt()
+					&& player.canHealNaturally()
 					&& !player.hasEffect(MobEffects.REGENERATION);
 
 			if (player.getEffect(ModEffects.COMFORT) != null && isPlayerEligibleForComfort) {
@@ -143,16 +142,16 @@ public class HUDOverlays
 			}
 
 			// Background texture
-			graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x, y, 0, 0, 9, 9, 9, 9, 256, 256);
+			graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x, y, 0, 0, 9, 9, 9, 9, 256, 256);
 
 			float effectiveHungerOfBar = (foodData.getFoodLevel()) / 2.0F - j;
 			int naturalHealingOffset = naturalHealing ? 18 : 0;
 
 			// Gilded hunger icons
 			if (effectiveHungerOfBar >= 1)
-				graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x, y, 18 + naturalHealingOffset, 0, 9, 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x, y, 18 + naturalHealingOffset, 0, 9, 9, 256, 256);
 			else if (effectiveHungerOfBar >= .5)
-				graphics.blit(RenderPipelines.GUI_TEXTURED, MOD_ICONS_TEXTURE, x, y, 9 + naturalHealingOffset, 0, 9, 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED, MOD_ICONS_TEXTURE, x, y, 9 + naturalHealingOffset, 0, 9, 9, 256, 256);
 		}
 
 		//RenderSystem.disableBlend();
@@ -193,10 +192,10 @@ public class HUDOverlays
 			if (i == regen) y -= 2;
 
 			if (column == comfortSheen / 2) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED,MOD_ICONS_TEXTURE, x, y, 0, 9, textureWidth[comfortHeartFrame], 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED,MOD_ICONS_TEXTURE, x, y, 0, 9, textureWidth[comfortHeartFrame], 9, 256, 256);
 			}
 			if (column == (comfortSheen / 2) - 1 && comfortHeartFrame == 0) {
-				graphics.blit(RenderPipelines.GUI_TEXTURED,MOD_ICONS_TEXTURE, x + 5, y, 5, 9, 4, 9, 256, 256);
+				graphics.blit(GuiPipeline.TEXTURED,MOD_ICONS_TEXTURE, x + 5, y, 5, 9, 4, 9, 256, 256);
 			}
 		}
 

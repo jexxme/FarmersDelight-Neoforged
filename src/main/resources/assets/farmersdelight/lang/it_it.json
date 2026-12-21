@@ -214,6 +214,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "Mostra ciò che si può cuocere",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Pasti",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Bevande",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Varie",
   "container.farmersdelight.cooking_pot": "Pentola",
   "container.farmersdelight.cooking_pot.served_on": "Servito su: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Ha bisogno di calore sotto",

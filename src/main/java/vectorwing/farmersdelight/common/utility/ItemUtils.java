@@ -2,7 +2,7 @@ package vectorwing.farmersdelight.common.utility;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Containers;
@@ -85,8 +85,8 @@ public class ItemUtils
 	 * @param stack The stack to be queried
 	 * @return The enchantment's level, if the stack is enchanted with it. Returns 0 if not, or if the enchantment is disabled.
 	 */
-	public static int getValidatedEnchantmentLevel(ResourceKey<Enchantment> enchantment, HolderLookup.Provider registries, ItemStack stack) {
-		Optional<Holder.Reference<Enchantment>> fortune = registries.holder(enchantment);
+	public static int getValidatedEnchantmentLevel(ResourceKey<Enchantment> enchantment, HolderGetter.Provider registries, ItemStack stack) {
+		Optional<Holder.Reference<Enchantment>> fortune = registries.get(enchantment);
 		return fortune.map(stack::getEnchantmentLevel).orElse(0);
 	}
 }

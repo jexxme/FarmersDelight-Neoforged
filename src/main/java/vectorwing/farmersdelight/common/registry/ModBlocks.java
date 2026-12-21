@@ -9,6 +9,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -79,22 +80,22 @@ public class ModBlocks
 	}
 
 	private static Block.Properties feastProperties() {
-		return BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F).mapColor(MapColor.WOOD).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED);
+		return BlockBehaviour.Properties.of().forceSolidOn().strength(0.5F).mapColor(MapColor.WOOD).sound(BlockSoundSets.WOOD).pushReaction(PushReaction.POPPED);
 	}
 
 	// Workstations
 	public static final Supplier<Block> STOVE = regBlock("stove",
 		StoveBlock::new, Block.Properties.ofFullCopy(Blocks.BRICKS).lightLevel(litBlockEmission(13)));
 	public static final Supplier<Block> COOKING_POT = regBlock("cooking_pot",
-		CookingPotBlock::new, Block.Properties.of().mapColor(MapColor.METAL).strength(0.5F, 6.0F).sound(SoundType.LANTERN));
+		CookingPotBlock::new, Block.Properties.of().mapColor(MapColor.METAL).strength(0.5F, 6.0F).sound(BlockSoundSets.LANTERN));
 	public static final Supplier<Block> SKILLET = regBlock("skillet",
-		SkilletBlock::new, Block.Properties.of().mapColor(MapColor.METAL).strength(0.5F, 6.0F).sound(SoundType.LANTERN));
+		SkilletBlock::new, Block.Properties.of().mapColor(MapColor.METAL).strength(0.5F, 6.0F).sound(BlockSoundSets.LANTERN));
 	public static final Supplier<Block> WOODEN_BASKET = regBlock("wooden_basket",
-		BasketBlock::new, Block.Properties.of().strength(1.5F).sound(SoundType.WOOD));
+		BasketBlock::new, Block.Properties.of().strength(1.5F).sound(BlockSoundSets.WOOD));
 	public static final Supplier<Block> BAMBOO_BASKET = regBlock("bamboo_basket",
-		BasketBlock::new, Block.Properties.of().strength(1.5F).sound(SoundType.BAMBOO_WOOD));
+		BasketBlock::new, Block.Properties.of().strength(1.5F).sound(BlockSoundSets.BAMBOO_WOOD));
 	public static final Supplier<Block> CUTTING_BOARD = regBlock("cutting_board",
-		CuttingBoardBlock::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F).sound(SoundType.WOOD));
+		CuttingBoardBlock::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F).sound(BlockSoundSets.WOOD));
 
 	/**
 	 * Deprecated reference added for backwards compatibility. Use BAMBOO_BASKET instead.
@@ -104,17 +105,17 @@ public class ModBlocks
 
 	// Crop Storage
 	public static final Supplier<Block> CARROT_CRATE = regBlock("carrot_crate",
-		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 	public static final Supplier<Block> POTATO_CRATE = regBlock("potato_crate",
-		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 	public static final Supplier<Block> BEETROOT_CRATE = regBlock("beetroot_crate",
-		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 	public static final Supplier<Block> CABBAGE_CRATE = regBlock("cabbage_crate",
-		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 	public static final Supplier<Block> TOMATO_CRATE = regBlock("tomato_crate",
-		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 	public static final Supplier<Block> ONION_CRATE = regBlock("onion_crate",
-		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(SoundType.WOOD));
+		Block::new, Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD));
 	public static final Supplier<Block> RICE_BALE = regBlock("rice_bale",
 		RiceBaleBlock::new, Block.Properties.ofFullCopy(Blocks.HAY_BLOCK));
 	public static final Supplier<Block> RICE_BAG = regBlock("rice_bag",
@@ -124,9 +125,9 @@ public class ModBlocks
 
 	// Building
 	public static final Supplier<Block> ROPE = regBlock("rope",
-		RopeBlock::new, Block.Properties.ofFullCopy(Blocks.CARPET.brown()).noCollision().noOcclusion().strength(0.2F).sound(SoundType.WOOL));
+		RopeBlock::new, Block.Properties.ofFullCopy(Blocks.CARPET.brown()).noCollision().noOcclusion().strength(0.2F).sound(BlockSoundSets.WOOL));
 	public static final Supplier<Block> SAFETY_NET = regBlock("safety_net",
-		SafetyNetBlock::new, Block.Properties.ofFullCopy(Blocks.CARPET.brown()).strength(0.2F).sound(SoundType.WOOL).bounceRestitution(0.6F));
+		SafetyNetBlock::new, Block.Properties.ofFullCopy(Blocks.CARPET.brown()).strength(0.2F).sound(BlockSoundSets.WOOL).bounceRestitution(0.6F));
 	public static final Supplier<Block> ROPE_FENCE = regBlock("rope_fence",
 		RopeFenceBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_FENCE).strength(1.0F));
 	public static final Supplier<Block> ROPE_FENCE_GATE = regBlock("rope_fence_gate",
@@ -146,17 +147,17 @@ public class ModBlocks
 	public static final Supplier<Block> MANGROVE_CABINET = regBlock("mangrove_cabinet",
 		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL));
 	public static final Supplier<Block> CHERRY_CABINET = regBlock("cherry_cabinet",
-		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.CHERRY_WOOD));
+		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(BlockSoundSets.CHERRY_WOOD));
 	public static final Supplier<Block> BAMBOO_CABINET = regBlock("bamboo_cabinet",
-		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.BAMBOO_WOOD));
+		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(BlockSoundSets.BAMBOO_WOOD));
 	public static final Supplier<Block> PALE_OAK_CABINET = regBlock("pale_oak_cabinet",
 		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL));
 	public static final Supplier<Block> CRIMSON_CABINET = regBlock("crimson_cabinet",
-		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.NETHER_WOOD));
+		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(BlockSoundSets.NETHER_WOOD));
 	public static final Supplier<Block> WARPED_CABINET = regBlock("warped_cabinet",
-		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.NETHER_WOOD));
+		CabinetBlock::new, Block.Properties.ofFullCopy(Blocks.BARREL).sound(BlockSoundSets.NETHER_WOOD));
 	public static final Supplier<Block> CANVAS_RUG = regBlock("canvas_rug",
-		CanvasRugBlock::new, Block.Properties.ofFullCopy(Blocks.CARPET.white()).sound(SoundType.GRASS).strength(0.2F));
+		CanvasRugBlock::new, Block.Properties.ofFullCopy(Blocks.CARPET.white()).sound(BlockSoundSets.GRASS).strength(0.2F));
 	public static final Supplier<Block> TATAMI = regBlock("tatami",
 		TatamiBlock::new, Block.Properties.ofFullCopy(Blocks.WOOL.white()));
 	public static final Supplier<Block> FULL_TATAMI_MAT = regBlock("full_tatami_mat",
@@ -244,7 +245,7 @@ public class ModBlocks
 		(properties) -> new MushroomColonyBlock(Items.RED_MUSHROOM.builtInRegistryHolder(), properties),
 		Block.Properties.ofFullCopy(Blocks.RED_MUSHROOM));
 	public static final Supplier<Block> ORGANIC_COMPOST = regBlock("organic_compost",
-		OrganicCompostBlock::new, Block.Properties.ofFullCopy(Blocks.DIRT).strength(1.2F).sound(SoundType.CROP));
+		OrganicCompostBlock::new, Block.Properties.ofFullCopy(Blocks.DIRT).strength(1.2F).sound(BlockSoundSets.CROP));
 	public static final Supplier<Block> RICH_SOIL = regBlock("rich_soil",
 		RichSoilBlock::new, Block.Properties.ofFullCopy(Blocks.DIRT).randomTicks());
 	public static final Supplier<Block> RICH_SOIL_FARMLAND = regBlock("rich_soil_farmland",

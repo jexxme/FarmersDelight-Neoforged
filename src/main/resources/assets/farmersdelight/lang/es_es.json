@@ -214,6 +214,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "farmersdelight.container.recipe_book.cookable": "Mostrando cocinable",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Comidas",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Bebidas",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Varios",
   "farmersdelight.container.cooking_pot": "Olla",
   "farmersdelight.container.cooking_pot.served_on": "Servido en: %s",
   "farmersdelight.container.cooking_pot.not_heated": "Necesita calor desde abajo",

@@ -250,6 +250,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "Főzhető",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Ételek",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Italok",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Egyéb",
   "container.farmersdelight.cooking_pot": "Kondér",
   "container.farmersdelight.cooking_pot.served_on": "Felszolgálva: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Nincs melegítve",

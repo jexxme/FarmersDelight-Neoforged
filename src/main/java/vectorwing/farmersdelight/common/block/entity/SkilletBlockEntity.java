@@ -73,7 +73,7 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 				skillet.cookAndOutputItems(cookingStack, sLevel);
 			}
 		} else if (skillet.cookingTime > 0) {
-			skillet.cookingTime = Mth.clamp(skillet.cookingTime - 2, 0, skillet.cookingTimeTotal);
+			skillet.cookingTime = Math.min(Math.max(skillet.cookingTime - 2, 0), skillet.cookingTimeTotal);
 		}
 	}
 

@@ -214,6 +214,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "farmersdelight.container.recipe_book.cookable": "Kochbares wird angezeigt",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Gerichte",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Getränke",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Verschiedenes",
   "farmersdelight.container.cooking_pot": "Kochtopf",
   "farmersdelight.container.cooking_pot.served_on": "Serviert auf: %s",
   "farmersdelight.container.cooking_pot.not_heated": "Benötigt Hitze von unten.",

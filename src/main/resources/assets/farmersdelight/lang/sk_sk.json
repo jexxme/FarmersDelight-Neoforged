@@ -193,6 +193,9 @@
   "itemGroup.farmersdelight": "Potešenie farmára",
   
   "container.farmersdelight.recipe_book.cookable": "Zobrazujú sa variteľné",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Jedlá",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Nápoje",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Rôzne",
   "container.farmersdelight.cooking_pot": "Hrniec",
   "container.farmersdelight.cooking_pot.served_on": "Podávané na: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Potrebuje teplo zospodu",

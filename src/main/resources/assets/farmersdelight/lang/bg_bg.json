@@ -259,6 +259,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "Показва готвими",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Ястия",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Напитки",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Разни",
   "container.farmersdelight.cooking_pot": "Тенджера",
   "container.farmersdelight.cooking_pot.served_on": "Поднесено в: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Нуждае се от топлина отдолу",

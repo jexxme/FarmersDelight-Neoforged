@@ -260,6 +260,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "조리 가능한 아이템 표시 중",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "요리",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "음료",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "기타",
   "container.farmersdelight.cooking_pot": "조리용 냄비",
   "container.farmersdelight.cooking_pot.served_on": "%s이(가) 필요합니다",
   "container.farmersdelight.cooking_pot.not_heated": "아래에 열원이 필요합니다",

@@ -18,7 +18,7 @@ public class CookingPotResultSlot extends ResourceHandlerSlot
 	private int removeCount;
 
 	public CookingPotResultSlot(Player player, CookingPotBlockEntity blockEntity, ItemStacksResourceHandler inventory, int index, int xPosition, int yPosition) {
-		super(inventory, inventory::set, index, xPosition, yPosition);
+		super(inventory, inventory::set, index, xPosition, yPosition, Section.RESULT);
 		this.cookingPot = blockEntity;
 		this.player = player;
 	}

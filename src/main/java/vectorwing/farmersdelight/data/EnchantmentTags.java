@@ -10,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
 public class EnchantmentTags extends EnchantmentTagsProvider
 {
 	public EnchantmentTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, FarmersDelight.MODID);
+		super(output, lookupProvider);
 	}
 
 	@Override

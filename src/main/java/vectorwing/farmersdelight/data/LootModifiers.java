@@ -47,7 +47,7 @@ import java.util.concurrent.CompletableFuture;
 public class LootModifiers extends GlobalLootModifierProvider
 {
 	public LootModifiers(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-		super(output, registries, FarmersDelight.MODID);
+		super(output, registries);
 	}
 
 	@Override

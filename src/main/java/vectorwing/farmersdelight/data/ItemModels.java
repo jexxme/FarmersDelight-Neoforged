@@ -29,7 +29,7 @@ public class ItemModels extends ModelProvider
 	private BlockModelGenerators blockModels;
 
 	public ItemModels(PackOutput output) {
-		super(output, FarmersDelight.MODID);
+		super(output);
 	}
 
 	@Override

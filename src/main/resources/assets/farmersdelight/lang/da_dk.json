@@ -213,6 +213,9 @@
   "itemGroup.farmersdelight": "Landmandsglæde",
 
   "container.farmersdelight.recipe_book.cookable": "Viser Cookable",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Måltider",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Drikke",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Diverse",
   "container.farmersdelight.cooking_pot": "Gryde",
   "container.farmersdelight.cooking_pot.served_on": "Serveres på: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Har brug for varme nedefra",

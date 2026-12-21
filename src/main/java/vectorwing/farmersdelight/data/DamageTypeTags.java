@@ -11,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 public class DamageTypeTags extends DamageTypeTagsProvider
 {
 	public DamageTypeTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, FarmersDelight.MODID);
+		super(output, lookupProvider);
 	}
 
 	@Override

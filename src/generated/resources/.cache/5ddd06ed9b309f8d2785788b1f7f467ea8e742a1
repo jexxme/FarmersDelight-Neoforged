@@ -1,4 +1,4 @@
-// 26.3	2026-11-05T17:49:09.4853102	farmersdelight-global/Global Loot Modifiers : farmersdelight
+// 26.4.1	2026-12-22T00:10:34.4657022	farmersdelight-global/Global Loot Modifiers : farmersdelight
 ee0146be48884abea7f8587f0f6ad27234a31ee4 data/farmersdelight/loot_modifiers/add_loot_abandoned_mineshaft.json
 ec95c16d146af4e892240f1f716a2f77239db933 data/farmersdelight/loot_modifiers/add_loot_bastion_hoglin_stable.json
 740a2f49ab8a06a23415971c4b38230d17c35538 data/farmersdelight/loot_modifiers/add_loot_bastion_treasure.json

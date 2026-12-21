@@ -3,7 +3,7 @@ package vectorwing.farmersdelight.common.block.entity;
 import vectorwing.farmersdelight.common.block.entity.inventory.SafeItemStacksResourceHandler;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -92,7 +92,7 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 	}
 
 	@Override
-	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+	public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
 		// Same layout as the save data, so the client reads it with loadAdditional (which only knows the root "stacks").
 		return saveWithoutMetadata(registries);
 	}
@@ -150,7 +150,7 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 			int thisItemCookingProgress = this.cookingProgress[i];
 			if (thisItemCookingProgress <= 0) continue;
 			didChange = true;
-			this.cookingProgress[i] = Mth.clamp(thisItemCookingProgress - 2, 0, this.cookingTime[i]);
+			this.cookingProgress[i] = Math.min(Math.max(thisItemCookingProgress - 2, 0), this.cookingTime[i]);
 		}
 		if (didChange) this.setChanged();
 	}

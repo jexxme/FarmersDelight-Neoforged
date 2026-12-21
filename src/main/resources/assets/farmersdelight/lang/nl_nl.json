@@ -183,6 +183,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.cooking_pot": "Kookpot",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Maaltijden",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Drankjes",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Diversen",
   "container.farmersdelight.cooking_pot.served_on": "Geserveerd op: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Heeft warmte van onderen nodig",
   "container.farmersdelight.cooking_pot.heated": "Verwarmd",

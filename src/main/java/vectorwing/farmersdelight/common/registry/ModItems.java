@@ -4,6 +4,7 @@ import com.google.common.collect.Sets;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -92,16 +93,15 @@ public class ModItems
 	}
 
 	public static Item.Properties knifeItem(ToolMaterial material) {
-		HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
 		return new Item.Properties()
 			.durability(material.durability())
 			.repairable(material.repairItems())
 			.enchantable(material.enchantmentValue())
 			.attributes(KnifeItem.createAttributes(material, 0.5F, -2.0F))
-			.component(DataComponents.TOOL, new Tool(
+			.delayedComponent(DataComponents.TOOL, context -> new Tool(
 				List.of(
-					Tool.Rule.deniesDrops(holderGetter.getOrThrow(material.incorrectBlocksForDrops())),
-					Tool.Rule.minesAndDrops(holderGetter.getOrThrow(ModTags.Blocks.MINEABLE_WITH_KNIFE), material.speed())
+					Tool.Rule.deniesDrops(context.getOrThrow(material.incorrectBlocksForDrops())),
+					Tool.Rule.minesAndDrops(context.getOrThrow(ModTags.Blocks.MINEABLE_WITH_KNIFE), material.speed())
 				), 1.0F, 1, false))
 			.component(DataComponents.WEAPON, new Weapon(1));
 	}
@@ -147,7 +147,7 @@ public class ModItems
 			.repairable(SkilletItem.SKILLET_MATERIAL.repairItems())
 			.enchantable(SkilletItem.SKILLET_MATERIAL.enchantmentValue())
 			.attributes(SkilletItem.createAttributes(SkilletItem.SKILLET_MATERIAL, 5.0F, -3.1F))
-			.component(DataComponents.TOOL, new Tool(Collections.emptyList(), 1.0F, 1, false))
+			.delayedComponent(DataComponents.TOOL, context -> new Tool(Collections.emptyList(), 1.0F, 1, false))
 			.component(DataComponents.WEAPON, new Weapon(1)));
 	public static final Supplier<Item> CUTTING_BOARD = registerFuelBlockWithTab("cutting_board",
 		ModBlocks.CUTTING_BOARD.get(), basicItem(), 200);
@@ -377,7 +377,7 @@ public class ModItems
 			}
 		}, ModBlocks.BUDDING_TOMATO_CROP.get(), basicItem());
 	public static final Supplier<Item> ROTTEN_TOMATO = registerWithTab("rotten_tomato",
-		RottenTomatoItem::new, basicItem().stacksTo(16));
+		RottenTomatoItem::new, basicItem().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 
 	// Foodstuffs
 	public static final Supplier<Item> FRIED_EGG = registerWithTab("fried_egg",

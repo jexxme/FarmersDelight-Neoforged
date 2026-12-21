@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 public class VillagerTags extends TagsProvider<VillagerTrade>
 {
 	public VillagerTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, Registries.VILLAGER_TRADE, lookupProvider, FarmersDelight.MODID);
+		super(output, Registries.VILLAGER_TRADE, lookupProvider);
 	}
 
 	@Override

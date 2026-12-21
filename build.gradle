@@ -181,7 +181,8 @@ dependencies {
 
     // AppleSkin
     compileOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}:api"
-    runtimeOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}"
+    // No AppleSkin for NeoForge 26.4 yet: compile against the 26.3 API, run without it
+    // runtimeOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}"
 
 //    def ctDep = "com.blamejared.crafttweaker:CraftTweaker-neoforge-${crafttweaker_minecraft}:${crafttweaker_version}"
 //    compileOnly ctDep

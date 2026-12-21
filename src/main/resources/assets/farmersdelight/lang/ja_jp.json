@@ -258,6 +258,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "調理可能なアイテムを表示中",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "料理",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "飲み物",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "その他",
   "container.farmersdelight.cooking_pot": "鍋",
   "container.farmersdelight.cooking_pot.served_on": "%sで盛り付け",
   "container.farmersdelight.cooking_pot.not_heated": "下に熱源が必要",

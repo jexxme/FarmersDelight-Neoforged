@@ -214,6 +214,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "Даступныя да прыгатавання",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Стравы",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Напоі",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Рознае",
   "container.farmersdelight.cooking_pot": "Рондаль",
   "container.farmersdelight.cooking_pot.served_on": "Падаецца на: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Патрабуе нагрэву знізу",

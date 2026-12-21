@@ -18,6 +18,7 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import vectorwing.farmersdelight.common.registry.RegistryAliases;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.FoodValues;
@@ -79,6 +80,7 @@ public class CommonEvents
 	@SubscribeEvent
 	public static void register(RegisterEvent event) {
 		if (event.getRegistryKey().equals((Registries.BLOCK))) {
+			RegistryAliases.addRegistryAliases();
 			ModItems.register(null);
 			ModBlocks.register(null);
 		}

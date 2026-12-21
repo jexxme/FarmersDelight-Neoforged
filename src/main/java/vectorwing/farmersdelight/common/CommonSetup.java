@@ -13,13 +13,8 @@ public class CommonSetup
 {
 	public static void init(final FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
-			registerDispenserBehaviors();
 			registerItemSetAdditions();
 		});
-	}
-
-	public static void registerDispenserBehaviors() {
-		DispenserBlock.registerProjectileBehavior(ModItems.ROTTEN_TOMATO.get());
 	}
 
 	public static void registerItemSetAdditions() {

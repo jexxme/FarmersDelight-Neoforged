@@ -62,7 +62,7 @@ public class CookingPotMenu extends RecipeBookMenu
 			for (int column = 0; column < 3; ++column) {
 				this.addSlot(new ResourceHandlerSlot(inventory, inventory::set, (row * 3) + column,
 						inputStartX + (column * borderSlotSize),
-						inputStartY + (row * borderSlotSize)));
+						inputStartY + (row * borderSlotSize), Slot.Section.INPUT));
 			}
 		}
 
@@ -70,7 +70,7 @@ public class CookingPotMenu extends RecipeBookMenu
 		this.addSlot(new CookingPotMealSlot(inventory, 6, 124, 26));
 
 		// Bowl Input
-		Slot bowlSlot = new ResourceHandlerSlot(inventory, inventory::set, 7, 92, 55);
+		Slot bowlSlot = new ResourceHandlerSlot(inventory, inventory::set, 7, 92, 55, Slot.Section.SECOND_INPUT);
 		bowlSlot.setBackground(EMPTY_CONTAINER_SLOT_BOWL);
 		this.addSlot(bowlSlot);
 
@@ -82,13 +82,13 @@ public class CookingPotMenu extends RecipeBookMenu
 		for (int row = 0; row < 3; ++row) {
 			for (int column = 0; column < 9; ++column) {
 				this.addSlot(new Slot(playerInventory, 9 + (row * 9) + column, startX + (column * borderSlotSize),
-						startPlayerInvY + (row * borderSlotSize)));
+						startPlayerInvY + (row * borderSlotSize), Slot.Section.INVENTORY));
 			}
 		}
 
 		// Hotbar
 		for (int column = 0; column < 9; ++column) {
-			this.addSlot(new Slot(playerInventory, column, startX + (column * borderSlotSize), 142));
+			this.addSlot(new Slot(playerInventory, column, startX + (column * borderSlotSize), 142, Slot.Section.HOTBAR));
 		}
 
 		this.addDataSlots(cookingPotData);

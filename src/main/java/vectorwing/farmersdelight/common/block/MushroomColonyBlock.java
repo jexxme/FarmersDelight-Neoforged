@@ -80,7 +80,7 @@ public class MushroomColonyBlock extends BushBlock implements BonemealableBlock
 				int colonyAge = state.getValue(COLONY_AGE);
 				mushroomStack.setCount(colonyAge);
 				level.setBlock(pos, state.setValue(COLONY_AGE, 0), 2);
-				level.playSound(null, pos, this.soundType.getBreakSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+				state.getSounds(level, pos, player).breakSound().ifPresent(breakSound -> level.playSound(null, pos, breakSound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
 				popResource(level, pos, mushroomStack);
 				if (!level.isClientSide()) {
 					heldStack.hurtAndBreak(1, player, hand.asEquipmentSlot());

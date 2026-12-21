@@ -6,6 +6,7 @@ import vectorwing.farmersdelight.common.utility.RecipeUtils;
 
 public class RegistryAliases
 {
+	/** While the registries are open for registration (RegisterEvent); before that they are frozen since 26.4. */
 	public static void addRegistryAliases() {
 		addBlockAlias("basket", "bamboo_basket");
 		addItemAlias("basket", "bamboo_basket");

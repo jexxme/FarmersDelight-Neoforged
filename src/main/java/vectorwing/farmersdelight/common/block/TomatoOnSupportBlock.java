@@ -108,15 +108,15 @@ public class TomatoOnSupportBlock extends HangingTomatoBlock implements EntityBl
 
 	/** Burns like the support (the support itself is put back once the vine has burnt away). */
 	@Override
-	public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+	public int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
 		BlockState support = supportAt(level, pos);
-		return support == null ? 0 : support.getFlammability(level, pos, direction);
+		return support == null ? 0 : support.getBurnOdds(level, pos, direction);
 	}
 
 	@Override
-	public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+	public int getIgniteOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
 		BlockState support = supportAt(level, pos);
-		return support == null ? 0 : support.getFireSpreadSpeed(level, pos, direction);
+		return support == null ? 0 : support.getIgniteOdds(level, pos, direction);
 	}
 
 	/** A player breaks the vine: the support stays (the vine's own drops still drop). */

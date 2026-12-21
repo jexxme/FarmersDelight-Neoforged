@@ -108,7 +108,7 @@ public class SkilletFlipItemModel implements ItemModel {
                 if (argument.flipTimestamp != -1 && argument.displayContext != ItemDisplayContext.GUI) {
                     float partialTicks = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
                     animation = ((gameTime - argument.flipTimestamp) + partialTicks) / SkilletItem.FLIP_TIME;
-                    animation = Mth.clamp(animation, 0, 1);
+                    animation = Math.clamp(animation, 0.0F, 1.0F);
                     float maxH = 0.4F;
                     poseStack.translate(0, maxH * Mth.sin(animation * Mth.PI), 0);
                     float rotationAnimation = argument.flipped ? animation + 1.0F : animation;

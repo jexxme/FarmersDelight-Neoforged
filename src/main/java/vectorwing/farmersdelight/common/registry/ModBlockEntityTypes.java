@@ -15,19 +15,19 @@ public class ModBlockEntityTypes
 {
 	public static final DeferredRegister<BlockEntityType<?>> TILES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, FarmersDelight.MODID);
 
-	public static final Supplier<BlockEntityType<StoveBlockEntity>> STOVE = TILES.register("stove",
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StoveBlockEntity>> STOVE = TILES.register("stove",
 		() -> new BlockEntityType<>(StoveBlockEntity::new, ModBlocks.STOVE.get()));
-	public static final Supplier<BlockEntityType<CookingPotBlockEntity>> COOKING_POT = TILES.register("cooking_pot",
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CookingPotBlockEntity>> COOKING_POT = TILES.register("cooking_pot",
 		() -> new BlockEntityType<>(CookingPotBlockEntity::new, ModBlocks.COOKING_POT.get()));
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BasketBlockEntity>> BASKET = TILES.register("basket",
 		() -> new BlockEntityType<>(BasketBlockEntity::new, ModBlocks.WOODEN_BASKET.get(), ModBlocks.BAMBOO_BASKET.get()));
-	public static final Supplier<BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = TILES.register("cutting_board",
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CuttingBoardBlockEntity>> CUTTING_BOARD = TILES.register("cutting_board",
 		() -> new BlockEntityType<>(CuttingBoardBlockEntity::new, ModBlocks.CUTTING_BOARD.get()));
-	public static final Supplier<BlockEntityType<SkilletBlockEntity>> SKILLET = TILES.register("skillet",
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SkilletBlockEntity>> SKILLET = TILES.register("skillet",
 		() -> new BlockEntityType<>(SkilletBlockEntity::new, ModBlocks.SKILLET.get()));
-	public static final Supplier<BlockEntityType<TomatoSupportBlockEntity>> TOMATO_SUPPORT = TILES.register("tomato_support",
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TomatoSupportBlockEntity>> TOMATO_SUPPORT = TILES.register("tomato_support",
 		() -> new BlockEntityType<>(TomatoSupportBlockEntity::new, ModBlocks.TOMATO_CROP_ON_SUPPORT.get()));
-	public static final Supplier<BlockEntityType<CabinetBlockEntity>> CABINET = TILES.register("cabinet",
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CabinetBlockEntity>> CABINET = TILES.register("cabinet",
 		() -> new BlockEntityType<>(CabinetBlockEntity::new,
 			ModBlocks.OAK_CABINET.get(),
 			ModBlocks.BIRCH_CABINET.get(),

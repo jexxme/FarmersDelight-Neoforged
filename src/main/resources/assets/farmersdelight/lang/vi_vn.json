@@ -214,6 +214,9 @@
   "itemGroup.farmersdelight": "Niềm Vui Của Người Nông Dân",
 
   "container.farmersdelight.recipe_book.cookable": "Hiển thị có thể nấu được",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Món ăn",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Đồ uống",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Khác",
   "container.farmersdelight.cooking_pot": "Nồi nấu ăn",
   "container.farmersdelight.cooking_pot.served_on": "Phục vụ trên: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Cần nguồn nhiệt từ bên dưới",

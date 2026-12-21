@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -36,6 +37,10 @@ public class CopySkilletFunction extends LootItemConditionalFunction
 
 	public static Builder<?> builder() {
 		return simpleBuilder(CopySkilletFunction::new);
+	}
+
+	@Override
+	protected void validateCustom(ValidationContext context) {
 	}
 
 	@Override

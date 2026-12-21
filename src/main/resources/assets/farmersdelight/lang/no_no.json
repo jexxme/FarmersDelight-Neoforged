@@ -180,6 +180,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.cooking_pot": "Kjele",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Måltider",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Drikke",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Diverse",
   "container.farmersdelight.cooking_pot.served_on": "Serveres på/i: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Trenger varme fra undersiden",
   "container.farmersdelight.cooking_pot.heated": "Oppvarmet",

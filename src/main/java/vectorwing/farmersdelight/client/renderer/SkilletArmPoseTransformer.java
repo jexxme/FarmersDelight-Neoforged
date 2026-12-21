@@ -40,7 +40,7 @@ public record SkilletArmPoseTransformer() implements IArmPoseTransformer {
 			long time = stack.get(ModDataComponents.SKILLET_FLIP_TIMESTAMP.get());
 			float partialTicks = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 			float animation = ((mc.level.getGameTime() - time) + partialTicks) / SkilletItem.FLIP_TIME;
-			animation = Mth.clamp(animation, 0, 1);
+			animation = Math.clamp(animation, 0.0F, 1.0F);
 
 			if (arm == HumanoidArm.LEFT) {
 				model.leftArm.xRot = (-Mth.sin(animation * Mth.TWO_PI) * 15 - 20) * (float) (Math.PI / 180.0);

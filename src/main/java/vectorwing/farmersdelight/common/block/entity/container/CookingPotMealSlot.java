@@ -11,7 +11,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 public class CookingPotMealSlot extends ResourceHandlerSlot
 {
 	public CookingPotMealSlot(ItemStacksResourceHandler inventoryIn, int index, int xPosition, int yPosition) {
-		super(inventoryIn, inventoryIn::set, index, xPosition, yPosition);
+		super(inventoryIn, inventoryIn::set, index, xPosition, yPosition, Section.RESULT);
 	}
 
 	@Override

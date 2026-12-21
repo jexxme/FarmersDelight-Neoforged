@@ -25,7 +25,7 @@ public class NourishmentEffect extends MobEffect
 			FoodData foodData = player.getFoodData();
 			boolean isPlayerHealingWithSaturation =
 				serverLevel.getGameRules().get(GameRules.NATURAL_HEALTH_REGENERATION)
-					&& player.isHurt()
+					&& player.canHealNaturally()
 					&& foodData.getSaturationLevel() > 0.0;
 			if (!isPlayerHealingWithSaturation) {
 				// TODO: See if this works.

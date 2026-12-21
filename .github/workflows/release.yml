@@ -92,7 +92,7 @@ jobs:
           files: ${{ steps.info.outputs.jar }}
           name: ${{ steps.info.outputs.title }}
           version: ${{ steps.info.outputs.file_version }}
-          version-type: release
+          version-type: beta # as long as NeoForge for 26.4 is a beta itself
           changelog-file: release-notes.md
           loaders: neoforge
           game-versions: ${{ steps.info.outputs.games }}
@@ -100,7 +100,6 @@ jobs:
           dependencies: |
             jei(optional){modrinth:u6dRKJwZ}{curseforge:238222}
             rei(optional){modrinth:nfn13YXA}{curseforge:310111}
-            appleskin(optional){modrinth:EsAfCjCV}{curseforge:248787}
             farmers-delight-original(incompatible){modrinth:R2OftAxM}{curseforge:398521}
           java: 25
 
@@ -113,7 +112,7 @@ jobs:
           files: ${{ steps.info.outputs.jar }}
           name: ${{ steps.info.outputs.title }}
           version: ${{ steps.info.outputs.file_version }}
-          version-type: release
+          version-type: beta # as long as NeoForge for 26.4 is a beta itself
           changelog-file: release-notes.md
           loaders: neoforge
           game-versions: ${{ steps.info.outputs.games }}
@@ -121,6 +120,5 @@ jobs:
           dependencies: |
             jei(optional){modrinth:u6dRKJwZ}{curseforge:238222}
             rei(optional){modrinth:nfn13YXA}{curseforge:310111}
-            appleskin(optional){modrinth:EsAfCjCV}{curseforge:248787}
             farmers-delight-original(incompatible){modrinth:R2OftAxM}{curseforge:398521}
           java: 25

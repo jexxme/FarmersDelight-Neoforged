@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Data generation for Minecraft 26.3.
+ * Data generation for Minecraft 26.4.
  * <p>
  * Datapack-registry content (recipes, loot tables, advancements, villager trades, damage types, enchantments)
  * is generated through {@link GatherDataRegistryEntriesEvent}; tags, loot modifiers and sounds through
@@ -47,14 +47,15 @@ public class DataGenerators
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createBlockAndItemTags(BlockTags::new, ItemTags::new);
-		event.createProvider(EntityTags::new);
-		event.createProvider(DamageTypeTags::new);
-		event.createProvider(EnchantmentTags::new);
-		event.createProvider(VillagerTags::new);
-		event.createProvider(LootModifiers::new);
-		event.createProvider(DataMaps::new);
-		event.createProvider(SoundDefinitions::new);
-		event.addProvider(new StructureUpdater("structures/village/houses", FarmersDelight.MODID, event.getGenerator().getPackOutput(), event.getResourceManager(PackType.SERVER_DATA)));
+		event.addProvider(BlockTags::new);
+		event.addProvider(ItemTags::new);
+		event.addProvider(EntityTags::new);
+		event.addProvider(DamageTypeTags::new);
+		event.addProvider(EnchantmentTags::new);
+		event.addProvider(VillagerTags::new);
+		event.addProvider(LootModifiers::new);
+		event.addProvider(DataMaps::new);
+		event.addProvider(SoundDefinitions::new);
+		event.addProvider(output -> new StructureUpdater("structures/village/houses", FarmersDelight.MODID, output, event.getResourceManager(PackType.SERVER_DATA)));
 	}
 }

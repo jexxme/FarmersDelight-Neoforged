@@ -1,5 +1,8 @@
 ## Farmer's Delight Neoforged 1.3.4-4
 
+- Runs on Minecraft 26.4.1. NeoForge for 26.4 is still a beta, so this file is marked beta too.
+- The cooking pot shows its "Heated" and "Served on" tooltips again, and the world behind its screen is darkened like
+  behind every other screen.
 - Wild rice grows over sand again, as in the original Farmer's Delight. Before, only patches over dirt came up, so it was
   about half as common as it should be. Only newly generated chunks get the extra rice.
 

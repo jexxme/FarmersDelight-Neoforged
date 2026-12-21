@@ -25,7 +25,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -169,10 +168,10 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 			playSound(ModSounds.BLOCK_CUTTING_BOARD_KNIFE.get(), 0.8F, 1.0F);
 		} else if (boardItem.getItem() instanceof BlockItem blockItem) {
 			Block block = blockItem.getBlock();
-			SoundType soundType = block.defaultBlockState().getSoundType();
-			playSound(soundType.getBreakSound(), 1.0F, 0.8F);
+			if (level != null)
+				block.defaultBlockState().getSounds(level, worldPosition, null).breakSound().ifPresent(breakSound -> playSound(breakSound.value(), 1.0F, 0.8F));
 		} else {
-			playSound(SoundEvents.WOOD_BREAK, 1.0F, 0.8F);
+			playSound(SoundEvents.WOOD.breakSound().orElseThrow().value(), 1.0F, 0.8F);
 		}
 	}
 

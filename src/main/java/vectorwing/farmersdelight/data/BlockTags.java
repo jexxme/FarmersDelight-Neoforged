@@ -22,7 +22,7 @@ import java.util.concurrent.CompletableFuture;
 public class BlockTags extends BlockTagsProvider
 {
 	public BlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, FarmersDelight.MODID);
+		super(output, lookupProvider);
 	}
 
 	@Override
@@ -241,11 +241,11 @@ public class BlockTags extends BlockTagsProvider
 	}
 
 	protected void registerNeoForgeTags() {
-		fdTag(Tags.Blocks.ROPES).add(ModBlocks.ROPE.get());
+		fdTag(Tags.BlockItems.ROPES.block()).add(ModBlocks.ROPE.get());
 		fdTag(Tags.Blocks.VILLAGER_FARMLANDS).add(ModBlocks.RICH_SOIL_FARMLAND.get());
-		fdTag(Tags.Blocks.FENCES).add(ModBlocks.ROPE_FENCE.get());
-		fdTag(Tags.Blocks.FENCE_GATES).add(ModBlocks.ROPE_FENCE_GATE.get());
-		fdTag(Tags.Blocks.STORAGE_BLOCKS).addTags(
+		fdTag(Tags.BlockItems.FENCES.block()).add(ModBlocks.ROPE_FENCE.get());
+		fdTag(Tags.BlockItems.FENCE_GATES.block()).add(ModBlocks.ROPE_FENCE_GATE.get());
+		fdTag(Tags.BlockItems.STORAGE_BLOCKS.block()).addTags(
 			CommonTags.Blocks.STORAGE_BLOCKS_CARROT,
 			CommonTags.Blocks.STORAGE_BLOCKS_POTATO,
 			CommonTags.Blocks.STORAGE_BLOCKS_BEETROOT,
@@ -363,7 +363,7 @@ public class BlockTags extends BlockTagsProvider
 				ModBlocks.SANDY_SHRUB.get())
 			.addTag(ModTags.Blocks.MUSHROOM_COLONIES)
 			.addTag(ModTags.Blocks.WILD_CROPS)
-			.addTag(Tags.Blocks.FLOWERS_TALL);
+			.addTag(Tags.BlockItems.FLOWERS_TALL.block());
 		fdTag(ModTags.Blocks.MUSHROOM_COLONY_GROWABLE_ON).add(ModBlocks.RICH_SOIL.get());
 		fdTag(ModTags.Blocks.DROPS_CAKE_SLICE).add(
 			Blocks.CANDLE_CAKE,

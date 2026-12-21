@@ -258,6 +258,9 @@
   "itemGroup.farmersdelight": "农夫乐事",
 
   "container.farmersdelight.recipe_book.cookable": "仅显示可烹饪",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "餐食",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "饮品",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "杂项",
   "container.farmersdelight.cooking_pot": "厨锅",
   "container.farmersdelight.cooking_pot.served_on": "需盛装于：%s",
   "container.farmersdelight.cooking_pot.not_heated": "下方需要热源",

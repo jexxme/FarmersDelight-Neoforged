@@ -2,6 +2,8 @@ package vectorwing.farmersdelight.common.registry;
 
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.ExtendedRecipeBookCategory;
@@ -32,13 +34,17 @@ public class ModRecipeCategories
 	// Makes more sense to put it here rather than in CookingPotRecipeBookComponent
 	public static List<RecipeBookComponent.TabInfo> createCookingPotTabInfo() {
 		return List.of(
-			new RecipeBookComponent.TabInfo(Items.COMPASS.getDefaultInstance(), Optional.empty(), COOKING_SEARCH.get()),
-			new RecipeBookComponent.TabInfo(ModItems.VEGETABLE_NOODLES.get().getDefaultInstance(), Optional.empty(), COOKING_MEALS.get()),
-			new RecipeBookComponent.TabInfo(ModItems.APPLE_CIDER.get().getDefaultInstance(), Optional.empty(), COOKING_DRINKS.get()),
-			new RecipeBookComponent.TabInfo(ModItems.DUMPLINGS.get().getDefaultInstance(), Optional.of(ModItems.TOMATO_SAUCE.get().getDefaultInstance()), COOKING_MISC.get())
+			new RecipeBookComponent.TabInfo(Items.COMPASS.getDefaultInstance(), Optional.empty(), COOKING_SEARCH.get(), Component.translatable("gui.recipebook.tab.all")),
+			new RecipeBookComponent.TabInfo(ModItems.VEGETABLE_NOODLES.get().getDefaultInstance(), Optional.empty(), COOKING_MEALS.get(), tabName(COOKING_MEALS)),
+			new RecipeBookComponent.TabInfo(ModItems.APPLE_CIDER.get().getDefaultInstance(), Optional.empty(), COOKING_DRINKS.get(), tabName(COOKING_DRINKS)),
+			new RecipeBookComponent.TabInfo(ModItems.DUMPLINGS.get().getDefaultInstance(), Optional.of(ModItems.TOMATO_SAUCE.get().getDefaultInstance()), COOKING_MISC.get(), tabName(COOKING_MISC))
 		);
 	}
 
+
+	private static Component tabName(DeferredHolder<RecipeBookCategory, RecipeBookCategory> category) {
+		return Component.translatable(Util.makeDescriptionId("recipe_book_category", category.getId()));
+	}
 
 	public static void init(RegisterRecipeBookSearchCategoriesEvent event) {
 		event.register(COOKING_SEARCH.get(), COOKING_MEALS.get(), COOKING_DRINKS.get(), COOKING_MISC.get());

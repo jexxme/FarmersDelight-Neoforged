@@ -190,6 +190,9 @@
   "itemGroup.farmersdelight": "Farmer's Delight",
 
   "container.farmersdelight.recipe_book.cookable": "Mostrant plats cuinables",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_meals": "Àpats",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_drinks": "Begudes",
+  "recipe_book_category.farmersdelight.farmersdelight_cooking_misc": "Miscel·lània",
   "container.farmersdelight.cooking_pot": "Olla",
   "container.farmersdelight.cooking_pot.served_on": "Servit en: %s",
   "container.farmersdelight.cooking_pot.not_heated": "Necesita escalfar-se",
