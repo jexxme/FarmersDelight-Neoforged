@@ -9,7 +9,7 @@ import Shot from '../../components/mc/Shot.astro';
 import Loop from '../../components/cooking/Loop.astro';
 import { meta, items, iconOf } from '../../lib/data';
 import { rangeText, timeText } from '../../data/code/reference';
-import { jarUrl, storeLinks, versionLabel, betaMark, REPO } from '../../data/code/downloads';
+import { jarUrl, storeLinks, versionLabel, releaseNote, betaMark, REPO } from '../../data/code/downloads';
 
 export const nourish = Object.values(items).flatMap((i) => i.consumable?.effects ?? []).filter((e) => e.id === 'farmersdelight:nourishment').map((e) => e.duration);
 export const oldest = meta.versions[meta.versions.length - 1].gameVersions.split(',')[0];
@@ -33,7 +33,7 @@ which stops your hunger bar from going down while it lasts.
 ## Install
 
 Farmer's Delight Neoforged needs [NeoForge](https://neoforged.net/) and nothing else. Find your Minecraft version and
-download from that row. Every row is the same release, {versionLabel()}:
+download from that row. The current release is {versionLabel()}. {releaseNote}
 
 <table>
 	<thead>

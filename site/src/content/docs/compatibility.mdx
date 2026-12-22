@@ -6,7 +6,7 @@ import Item from '../../components/mc/Item.astro';
 import AddonRecipes from '../../components/reference/AddonRecipes.astro';
 import { rangeText, foreignTagText, modNames } from '../../data/code/reference';
 import { meta, tags, nameOf } from '../../lib/data';
-import { storeLinks, releaseUrl, versionLabel, betaMark } from '../../data/code/downloads';
+import { storeLinks, releaseUrl, versionLabel, releaseNote, betaMark } from '../../data/code/downloads';
 
 export const links = (v) => [...storeLinks(v), { label: 'GitHub', href: releaseUrl(v) }];
 export const knives = tags.resolved.item['c:tools/knife'] ?? [];
@@ -25,7 +25,7 @@ Farmer's Delight Neoforged runs on NeoForge and needs no other mods. This page i
 
 ## Minecraft versions
 
-There's one file per Minecraft version, all with the same content ({versionLabel()}). Install it on the client and the server.
+There's one file per Minecraft version, all with the same content. The current release is {versionLabel()}. {releaseNote} Install it on the client and the server.
 
 <table>
 <thead><tr><th>Minecraft and NeoForge</th><th>Download</th></tr></thead>

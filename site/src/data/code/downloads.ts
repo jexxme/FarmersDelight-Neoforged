@@ -33,6 +33,15 @@ export function versionLabel(modVersion = meta.modVersion) {
 	return n ? `FD ${fd} (${n})` : `FD ${fd}`;
 }
 
+/**
+ * A release that only fixes something can leave out a file that had the fix from the start. Its note, for the pages that
+ * say which release the files are; empty when every file is the current release. Check the reason at each release.
+ */
+export const releaseNote = meta.versions
+	.filter((v) => v.tag.slice(v.tag.indexOf('-') + 1) !== meta.modVersion)
+	.map((v) => `The file for Minecraft ${v.minecraft} is still ${versionLabel(v.tag.slice(v.tag.indexOf('-') + 1))}, because it already had this release's one fix.`)
+	.join(' ');
+
 const games = (v: Version) => v.gameVersions.split(',');
 /** "26.3", or "26.1–26.1.1" for a file that runs on several versions */
 export const minecraftLabel = (v: Version) => {
