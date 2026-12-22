@@ -6,7 +6,7 @@ import Item from '../../components/mc/Item.astro';
 import AddonRecipes from '../../components/reference/AddonRecipes.astro';
 import { rangeText, foreignTagText, modNames } from '../../data/code/reference';
 import { meta, tags, nameOf } from '../../lib/data';
-import { storeLinks, releaseUrl, versionLabel } from '../../data/code/downloads';
+import { storeLinks, releaseUrl, versionLabel, betaMark } from '../../data/code/downloads';
 
 export const links = (v) => [...storeLinks(v), { label: 'GitHub', href: releaseUrl(v) }];
 export const knives = tags.resolved.item['c:tools/knife'] ?? [];
@@ -32,7 +32,7 @@ There's one file per Minecraft version, all with the same content ({versionLabel
 <tbody>
 {meta.versions.map((v) => (
 <tr>
-<td><strong>{v.gameVersions.split(',').join(', ')}</strong><br />NeoForge {rangeText(v.neoforgeRange)}</td>
+<td><strong>{v.gameVersions.split(',').join(', ')}</strong>{betaMark(v)}<br />NeoForge {rangeText(v.neoforgeRange)}</td>
 <td>{links(v).map((l, i) => <>{i > 0 && ' · '}<a href={l.href} style="white-space:nowrap">{l.label}</a></>)}</td>
 </tr>
 ))}

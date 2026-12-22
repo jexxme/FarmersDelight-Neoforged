@@ -17710,6 +17710,14 @@
 		},
 		{
 			"registry": "block",
+			"tag": "farmersdelight:tomato_supports",
+			"values": [
+				"#farmersdelight:ropes"
+			],
+			"replace": false
+		},
+		{
+			"registry": "block",
 			"tag": "farmersdelight:tray_heat_sources",
 			"values": [
 				"minecraft:lava",
@@ -18152,7 +18160,8 @@
 				"farmersdelight:rice_panicles",
 				"farmersdelight:budding_tomatoes",
 				"farmersdelight:tomatoes",
-				"farmersdelight:tomatoes_on_rope"
+				"farmersdelight:tomatoes_on_rope",
+				"farmersdelight:tomatoes_on_support"
 			],
 			"replace": false
 		},
@@ -18835,6 +18844,7 @@
 				"farmersdelight:budding_tomatoes",
 				"farmersdelight:tomatoes",
 				"farmersdelight:tomatoes_on_rope",
+				"farmersdelight:tomatoes_on_support",
 				"farmersdelight:rice",
 				"farmersdelight:rice_panicles"
 			],

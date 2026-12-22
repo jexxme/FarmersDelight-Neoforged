@@ -33,7 +33,7 @@ Stop the server and run `update-jar.bat` first, so the server runs the jar you a
 
 ## 4. Every 26.x branch
 
-- [ ] Every fix made on `26.3` since the last release is ported to `26.2`, `26.1.2` and `26.1` (`git log 26.3` vs each branch), and CI is green on all four
+- [ ] Every fix made on `26.3` since the last release is ported to `26.4`, `26.2`, `26.1.2` and `26.1` (`git log 26.3` vs each branch), and CI is green on all five
 - [ ] Each backport jar got a client test too: join, signs, skillet model, JEI (sections 2 and 3, at least once per branch)
 
 ## 5. Publish

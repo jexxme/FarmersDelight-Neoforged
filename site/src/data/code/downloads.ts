@@ -39,6 +39,10 @@ export const minecraftLabel = (v: Version) => {
 	const g = games(v);
 	return g.length > 1 ? `${g[0]}–${g[g.length - 1]}` : g[0];
 };
+// Files the stores list as a beta, because NeoForge for that Minecraft version still is one (release.yml: version-type)
+const BETA = new Set(['26.4.1']);
+/** " (beta)" for those files, nothing for the others */
+export const betaMark = (v: Version) => (BETA.has(v.minecraft) ? ' (beta)' : '');
 /** The release's jar on GitHub, named the way release.yml names it (old-style tags keep their old file name) */
 export function jarUrl(v: Version) {
 	const tag = v.tag;

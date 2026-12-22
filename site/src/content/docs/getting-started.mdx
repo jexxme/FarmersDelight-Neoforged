@@ -9,7 +9,7 @@ import Shot from '../../components/mc/Shot.astro';
 import Loop from '../../components/cooking/Loop.astro';
 import { meta, items, iconOf } from '../../lib/data';
 import { rangeText, timeText } from '../../data/code/reference';
-import { jarUrl, storeLinks, versionLabel, REPO } from '../../data/code/downloads';
+import { jarUrl, storeLinks, versionLabel, betaMark, REPO } from '../../data/code/downloads';
 
 export const nourish = Object.values(items).flatMap((i) => i.consumable?.effects ?? []).filter((e) => e.id === 'farmersdelight:nourishment').map((e) => e.duration);
 export const oldest = meta.versions[meta.versions.length - 1].gameVersions.split(',')[0];
@@ -42,7 +42,7 @@ download from that row. Every row is the same release, {versionLabel()}:
 	<tbody>
 		{meta.versions.map((v) => (
 			<tr>
-				<td><strong>{v.gameVersions.replaceAll(',', ', ')}</strong><br />NeoForge {rangeText(v.neoforgeRange)}</td>
+				<td><strong>{v.gameVersions.replaceAll(',', ', ')}</strong>{betaMark(v)}<br />NeoForge {rangeText(v.neoforgeRange)}</td>
 				<td>{links(v).map((l, i) => <>{i > 0 && ' · '}<a href={l.href} download={l.download || undefined} style="white-space:nowrap">{l.label}</a></>)}</td>
 			</tr>
 		))}

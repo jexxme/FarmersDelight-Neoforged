@@ -4062,6 +4062,73 @@
 				"explosion_decay"
 			]
 		},
+		"farmersdelight:blocks/tomatoes_on_support": {
+			"pools": [
+				{
+					"rolls": {
+						"min": 1,
+						"max": 1
+					},
+					"bonusRolls": 0,
+					"conditions": [
+						"age = 3"
+					],
+					"entries": [
+						{
+							"item": "farmersdelight:tomato",
+							"weight": 1,
+							"count": {
+								"min": 1,
+								"max": 2
+							},
+							"fortune": {
+								"formula": "uniform_bonus_count",
+								"bonusMultiplier": 1
+							},
+							"damage": null,
+							"enchant": null,
+							"conditions": [],
+							"modifiers": [
+								"explosion_decay"
+							],
+							"chance": 1
+						}
+					]
+				},
+				{
+					"rolls": {
+						"min": 1,
+						"max": 1
+					},
+					"bonusRolls": 0,
+					"conditions": [
+						"age = 3 and 5% chance"
+					],
+					"entries": [
+						{
+							"item": "farmersdelight:rotten_tomato",
+							"weight": 1,
+							"count": {
+								"min": 1,
+								"max": 1
+							},
+							"fortune": null,
+							"damage": null,
+							"enchant": null,
+							"conditions": [],
+							"modifiers": [
+								"explosion_decay"
+							],
+							"chance": 1
+						}
+					]
+				}
+			],
+			"type": "minecraft:block",
+			"modifiers": [
+				"explosion_decay"
+			]
+		},
 		"farmersdelight:blocks/tomato_crate": {
 			"pools": [
 				{
