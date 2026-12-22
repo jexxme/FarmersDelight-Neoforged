@@ -1,6 +1,6 @@
-<p align="center" style="text-align:center"><img src="https://raw.githubusercontent.com/jexxme/FarmersDelight-Neoforged/26.3/branding/store/hero.png" width="724" alt="The Farmer's Delight Neoforged banner, with the plaque &quot;Minecraft 26.1 – 26.3 · NeoForge&quot; and a yellow splash: 320 recipes!"></p>
+<p align="center" style="text-align:center"><img src="https://raw.githubusercontent.com/jexxme/FarmersDelight-Neoforged/26.3/branding/store/hero.png" width="724" alt="The Farmer's Delight Neoforged banner, with the plaque &quot;Minecraft 26.1 – 26.4.1 · NeoForge&quot; and a yellow splash: 320 recipes!"></p>
 
-<p align="center" style="text-align:center"><b>Farmer's Delight lives on: crops, knives, cooking pots and feasts for Minecraft 26.1 to 26.3.</b><br>
+<p align="center" style="text-align:center"><b>Farmer's Delight lives on: crops, knives, cooking pots and feasts for Minecraft 26.1 to 26.4.1.</b><br>
 Grow the crops, cut them on a board, cook them in a pot and set a feast on the table. Farmer's Delight Neoforged is an independent NeoForge continuation of vectorwing's Farmer's Delight, made by <b>Jexxme</b> and not affiliated with or endorsed by vectorwing.</p>
 
 <p align="center" style="text-align:center"><a href="https://github.com/jexxme/FarmersDelight-Neoforged/releases"><img src="https://img.shields.io/badge/GitHub-releases-24292f?style=for-the-badge&logo=github&logoColor=white" alt="GitHub releases"></a> <a href="https://www.curseforge.com/minecraft/mc-mods/farmers-delight-neoforged"><img src="https://img.shields.io/badge/CurseForge-download-f16436?style=for-the-badge&logo=curseforge&logoColor=white" alt="Download on CurseForge"></a> <a href="https://jexxme.github.io/FarmersDelight-Neoforged/"><img src="https://img.shields.io/badge/Wiki-every%20item%20%26%20recipe-c4763e?style=for-the-badge&logo=bookstack&logoColor=white" alt="The wiki: every item and recipe"></a></p>
@@ -13,7 +13,7 @@ No recipe book, no magic box: it all happens out in the world. Ripe tomatoes pop
 
 <p align="center" style="text-align:center"><img src="https://raw.githubusercontent.com/jexxme/FarmersDelight-Neoforged/26.3/branding/store/h-vab.png" width="800" alt="Also by Jexxme: Vine & Barrel"></p>
 
-**[Vine & Barrel](https://jexxme.github.io/VineAndBarrel/)** is a cozy brewing mod: beer, wine, mead and cider. It's a separate mod for Minecraft 26.3, on NeoForge and Fabric, and works fine on its own. Install both and they fit together:
+**[Vine & Barrel](https://jexxme.github.io/VineAndBarrel/)** is a cozy brewing mod: beer, wine, mead and cider. It's a separate mod for Minecraft 1.20.1 to 26.4.1, on NeoForge, Forge and Fabric, and works fine on its own. Install both and they fit together:
 
 - The **Stove** heats Vine & Barrel's Brew Kettle, and so does every other heat source the pot likes.
 - Grape and hop bushes climb **ropes**, and **Rich Soil** helps grapes, hops and barley grow.
@@ -128,13 +128,14 @@ One file per Minecraft version, all with the same content. Put the same file on 
 
 | Minecraft | NeoForge | File |
 |:--|:--|:--|
-| **26.3** | 26.3.0.101 or newer | `…-26.3-1.3.4+neoforged.2.jar` |
-| **26.2** | 26.2.0.93 or newer | `…-26.2-1.3.4+neoforged.2.jar` |
-| **26.1.2** | 26.1.2.126 or newer | `…-26.1.2-1.3.4+neoforged.2.jar` |
-| **26.1, 26.1.1** | 26.1.0.19-beta or newer, below 26.1.2 | `…-26.1.1-1.3.4+neoforged.2.jar` |
+| **26.4.1** (beta) | 26.4.1.4-beta or newer | `…-MC26.4.1-FD1.3.4-4.jar` |
+| **26.3** | 26.3.0.101 or newer | `…-MC26.3-FD1.3.4-4.jar` |
+| **26.2** | 26.2.0.93 or newer | `…-MC26.2-FD1.3.4-4.jar` |
+| **26.1.2** | 26.1.2.126 or newer | `…-MC26.1.2-FD1.3.4-4.jar` |
+| **26.1, 26.1.1** | 26.1.0.19-beta or newer, below 26.1.2 | `…-MC26.1-26.1.1-FD1.3.4-4.jar` |
 
-- Every row is the same release, **FD 1.3.4 (2)**: Farmer's Delight 1.3.4 content, our release 2 of it. The stores and GitHub name each file by both versions, like "MC 26.3 · FD 1.3.4 (2)".
-- The file name tells you both: `FarmersDelight-Neoforged-26.3-1.3.4+neoforged.2.jar` is for Minecraft 26.3.
+- Every row is the same release, **FD 1.3.4 (4)**: Farmer's Delight 1.3.4 content, our release 4 of it. The stores and GitHub name each file by both versions, like "MC 26.4.1 · FD 1.3.4 (4)".
+- The file name tells you both: `FarmersDelight-Neoforged-MC26.4.1-FD1.3.4-4.jar` is for Minecraft 26.4.1.
 
 <p align="right" style="text-align:right"><i><a href="https://jexxme.github.io/FarmersDelight-Neoforged/getting-started/#install">More on the wiki →</a></i></p>
 
