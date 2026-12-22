@@ -4,8 +4,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
@@ -23,6 +21,7 @@ import javax.annotation.ParametersAreNonnullByDefault;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @ParametersAreNonnullByDefault
 public class CookingPotScreen extends AbstractRecipeBookScreen<CookingPotMenu>
@@ -30,6 +29,7 @@ public class CookingPotScreen extends AbstractRecipeBookScreen<CookingPotMenu>
 	private static final Identifier BACKGROUND_TEXTURE = Identifier.fromNamespaceAndPath(FarmersDelight.MODID, "textures/gui/cooking_pot.png");
 	private static final Rectangle HEAT_ICON = new Rectangle(47, 55, 17, 15);
 	private static final Rectangle PROGRESS_ARROW = new Rectangle(89, 25, 0, 17);
+	private static final int MEAL_DISPLAY_SLOT = 6;
 
 	private boolean widthTooNarrow;
 
@@ -66,44 +66,36 @@ public class CookingPotScreen extends AbstractRecipeBookScreen<CookingPotMenu>
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
-	}
-
-	@Override
-	public void extractContents(GuiGraphicsExtractor gui, int mouseX, int mouseY, float a) {
-		super.extractContents(gui, mouseX, mouseY, a);
-		this.renderMealDisplayTooltip(gui, mouseX, mouseY);
+	protected void extractTooltip(GuiGraphicsExtractor gui, int mouseX, int mouseY) {
+		if (this.hoveredSlot != null && this.hoveredSlot.index == MEAL_DISPLAY_SLOT && this.hoveredSlot.hasItem()) {
+			this.renderMealDisplayTooltip(gui, this.hoveredSlot.getItem(), mouseX, mouseY);
+		} else {
+			super.extractTooltip(gui, mouseX, mouseY);
+		}
 		this.renderHeatIndicatorTooltip(gui, mouseX, mouseY);
 	}
 
 	private void renderHeatIndicatorTooltip(GuiGraphicsExtractor gui, int mouseX, int mouseY) {
 		if (this.isHovering(HEAT_ICON.x, HEAT_ICON.y, HEAT_ICON.width, HEAT_ICON.height, mouseX, mouseY)) {
 			String key = "cooking_pot." + (this.menu.isHeated() ? "heated" : "not_heated");
-			ClientTooltipComponent tooltip = ClientTooltipComponent.create(TextUtils.container(key).getVisualOrderText());
-			gui.tooltip(this.font, List.of(tooltip), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+			gui.setTooltipForNextFrame(this.font, TextUtils.container(key), mouseX, mouseY);
 		}
 	}
 
-	protected void renderMealDisplayTooltip(GuiGraphicsExtractor gui, int mouseX, int mouseY) {
-		if (this.minecraft != null && this.minecraft.player != null && this.menu.getCarried().isEmpty() && this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
-			if (this.hoveredSlot.index == 6) {
-				List<ClientTooltipComponent> tooltip = new ArrayList<>();
-
-				ItemStack mealStack = this.hoveredSlot.getItem();
-				tooltip.add(ClientTooltipComponent.create(Component.translatable(mealStack.getItem().getDescriptionId()).withStyle(mealStack.getRarity().getStyleModifier()).getVisualOrderText()));
-
-				ItemStack containerStack = this.menu.blockEntity.getContainer();
-				if (!containerStack.isEmpty()) {
-					String container = !containerStack.isEmpty() ? Component.translatable(containerStack.getItem().getDescriptionId()).getString() : "";
-					tooltip.add(ClientTooltipComponent.create(TextUtils.container("cooking_pot.served_on", container).withStyle(ChatFormatting.GRAY).getVisualOrderText()));
-				}
-
-				gui.tooltip(font, tooltip, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
-			} else {
-				gui.tooltip(font, List.of(), mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false, this.hoveredSlot.getItem());
-			}
+	/** The meal's name, and what it is served on. */
+	private void renderMealDisplayTooltip(GuiGraphicsExtractor gui, ItemStack mealStack, int mouseX, int mouseY) {
+		if (!this.menu.getCarried().isEmpty()) {
+			return;
 		}
+		List<Component> lines = new ArrayList<>();
+		lines.add(Component.translatable(mealStack.getItem().getDescriptionId()).withStyle(mealStack.getRarity().getStyleModifier()));
+
+		ItemStack containerStack = this.menu.blockEntity.getContainer();
+		if (!containerStack.isEmpty()) {
+			String container = Component.translatable(containerStack.getItem().getDescriptionId()).getString();
+			lines.add(TextUtils.container("cooking_pot.served_on", container).withStyle(ChatFormatting.GRAY));
+		}
+		gui.setTooltipForNextFrame(this.font, lines, Optional.empty(), mealStack, mouseX, mouseY);
 	}
 
 	@Override
@@ -115,6 +107,7 @@ public class CookingPotScreen extends AbstractRecipeBookScreen<CookingPotMenu>
 
 	@Override
 	public void extractBackground(GuiGraphicsExtractor gui, int mouseX, int mouseY, float a) {
+		super.extractBackground(gui, mouseX, mouseY, a);
 		// Render UI background
 
 		//TODO i don't know the equivalent of this
