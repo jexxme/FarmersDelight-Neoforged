@@ -129,12 +129,13 @@ One file per Minecraft version, all with the same content. Put the same file on 
 | Minecraft | NeoForge | File |
 |:--|:--|:--|
 | **26.4.1** (beta) | 26.4.1.4-beta or newer | `…-MC26.4.1-FD1.3.4-4.jar` |
-| **26.3** | 26.3.0.101 or newer | `…-MC26.3-FD1.3.4-4.jar` |
-| **26.2** | 26.2.0.93 or newer | `…-MC26.2-FD1.3.4-4.jar` |
-| **26.1.2** | 26.1.2.126 or newer | `…-MC26.1.2-FD1.3.4-4.jar` |
-| **26.1, 26.1.1** | 26.1.0.19-beta or newer, below 26.1.2 | `…-MC26.1-26.1.1-FD1.3.4-4.jar` |
+| **26.3** | 26.3.0.101 or newer | `…-MC26.3-FD1.3.4-5.jar` |
+| **26.2** | 26.2.0.93 or newer | `…-MC26.2-FD1.3.4-5.jar` |
+| **26.1.2** | 26.1.2.126 or newer | `…-MC26.1.2-FD1.3.4-5.jar` |
+| **26.1, 26.1.1** | 26.1.0.19-beta or newer, below 26.1.2 | `…-MC26.1-26.1.1-FD1.3.4-5.jar` |
 
-- Every row is the same release, **FD 1.3.4 (4)**: Farmer's Delight 1.3.4 content, our release 4 of it. The stores and GitHub name each file by both versions, like "MC 26.4.1 · FD 1.3.4 (4)".
+- The current release is **FD 1.3.4 (5)**: Farmer's Delight 1.3.4 content, our release 5 of it. The 26.4.1 file is still **FD 1.3.4 (4)**, because it already had the one fix of release 5.
+- The stores and GitHub name each file by both versions, like "MC 26.4.1 · FD 1.3.4 (4)".
 - The file name tells you both: `FarmersDelight-Neoforged-MC26.4.1-FD1.3.4-4.jar` is for Minecraft 26.4.1.
 
 <p align="right" style="text-align:right"><i><a href="https://jexxme.github.io/FarmersDelight-Neoforged/getting-started/#install">More on the wiki →</a></i></p>
