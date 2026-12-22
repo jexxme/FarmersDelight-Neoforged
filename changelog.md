@@ -1,3 +1,8 @@
+## Farmer's Delight Neoforged 1.3.4-5
+
+- The cooking pot's tooltips show again, as in the original Farmer's Delight: the fire icon says whether the pot is
+  heated, and the meal in the pot says what it is served on. The world behind the screen is darkened again.
+
 ## Farmer's Delight Neoforged 1.3.4-4
 
 - Wild rice grows over sand again, as in the original Farmer's Delight. Before, only patches over dirt came up, so it was
